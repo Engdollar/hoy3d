@@ -300,5 +300,3 @@ If this project helps you, consider starring your published repository, sharing 
 *Designed for an open community of developers, architects and creators.*
 
 </div>
-#   h o y 3 d  
- 
