@@ -8,19 +8,30 @@
 
 An open-source, full-screen interactive real estate theme with selectable 3D towers, panoramic photographic interiors and a property booking demonstration.
 
-![Release](https://img.shields.io/badge/release-1.0.0--rc.1-CAAB72?style=for-the-badge)
+[![Release candidate](https://img.shields.io/github/v/release/Engdollar/hoy3d?include_prereleases&style=for-the-badge&color=CAAB72)](https://github.com/Engdollar/hoy3d/releases)
+[![Source checks](https://github.com/Engdollar/hoy3d/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Engdollar/hoy3d/actions/workflows/ci.yml)
+[![GitHub Pages](https://github.com/Engdollar/hoy3d/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Engdollar/hoy3d/actions/workflows/pages.yml)
 [![License](https://img.shields.io/badge/license-MIT-2F6A53?style=for-the-badge)](LICENSE)
 ![Three.js](https://img.shields.io/badge/Three.js-r180-171717?style=for-the-badge&logo=threedotjs)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-43853D?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 [![Contributions](https://img.shields.io/badge/contributions-welcome-2F6A53?style=for-the-badge)](CONTRIBUTING.md)
 
-[Getting started](#-getting-started) · [Features](#-features) · [Architecture](#-architecture) · [Publish](#-publish-on-github-pages) · [Contribute](#-contributing) · [Roadmap](#-roadmap)
+[![Stars](https://img.shields.io/github/stars/Engdollar/hoy3d?style=flat-square)](https://github.com/Engdollar/hoy3d/stargazers)
+[![Forks](https://img.shields.io/github/forks/Engdollar/hoy3d?style=flat-square)](https://github.com/Engdollar/hoy3d/forks)
+[![Issues](https://img.shields.io/github/issues/Engdollar/hoy3d?style=flat-square)](https://github.com/Engdollar/hoy3d/issues)
+[![Pull requests](https://img.shields.io/github/issues-pr/Engdollar/hoy3d?style=flat-square)](https://github.com/Engdollar/hoy3d/pulls)
+
+**[🌐 Explore the live demo](https://engdollar.github.io/hoy3d/) · [📦 Download the release](https://github.com/Engdollar/hoy3d/releases/tag/v1.0.0-rc.1) · [🤝 Contribute](CONTRIBUTING.md)**
+
+[Getting started](#-getting-started) · [Features](#-features) · [Architecture](#-architecture) · [Publish](#-publish-on-github-pages) · [Roadmap](#-roadmap)
+
+[Report a bug](https://github.com/Engdollar/hoy3d/issues/new/choose) · [Browse issues](https://github.com/Engdollar/hoy3d/issues) · [Fork the project](https://github.com/Engdollar/hoy3d/fork)
 
 </div>
 
 > [!IMPORTANT]
-> **Release candidate:** The source, inventory tests, GLB validation, local HTTP server and simulated missing-renderer UI have been checked. Real WebGL rendering, downloadable media and deployment still require final acceptance testing. See [TESTING.md](TESTING.md). The banner is original brand artwork, not an application screenshot.
+> **Release candidate:** [v1.0.0-rc.1](https://github.com/Engdollar/hoy3d/releases/tag/v1.0.0-rc.1) is publicly available. On December 17, 2026, [CI](https://github.com/Engdollar/hoy3d/actions/runs/50025617215) passed on all four Windows/Ubuntu and Node 22/24 combinations, and the [Pages deployment](https://github.com/Engdollar/hoy3d/actions/runs/50027035595) completed, including dependency installation and strict media download checks. Actual GPU rendering, camera behavior and mobile browser acceptance still need verification before a stable tag. See [TESTING.md](TESTING.md). The banner is original brand artwork, not an application screenshot.
 
 ## 🌍 About the project
 
@@ -35,6 +46,18 @@ An open-source, full-screen interactive real estate theme with selectable 3D tow
 | Iftiin Tower (A) | 36 | 108 | Light |
 | Hilaac Tower (B) | 40 | 120 | Lightning |
 | Hodan Tower (C) | 28 | 84 | Prosperity |
+
+## 🎬 Experience Hoy3D
+
+Open the [live demonstration](https://engdollar.github.io/hoy3d/) — no local installation required for visitors. A WebGL2-capable browser is recommended.
+
+| 01 · Explore | 02 · Select | 03 · Enter | 04 · Book |
+| --- | --- | --- | --- |
+| Orbit the three concept towers | Pick a tower, floor and residence | Explore reference panoramic interiors | Submit a local demo application |
+
+Want to help make the experience more realistic? See [issue #1: photorealistic architectural models](https://github.com/Engdollar/hoy3d/issues/1).
+
+Actual application screenshots and a demonstration recording will be added after visual acceptance testing; reference imagery is not presented as a screenshot.
 
 ## ✨ Features
 
@@ -62,7 +85,14 @@ An open-source, full-screen interactive real estate theme with selectable 3D tow
 
 ### Windows — recommended
 
-Download and extract the source archive or clone your fork. Open PowerShell or Command Prompt in the folder that contains `package.json`.
+Download and extract the [release ZIP](https://github.com/Engdollar/hoy3d/releases/tag/v1.0.0-rc.1), or clone the public repository:
+
+```bash
+git clone https://github.com/Engdollar/hoy3d.git
+cd hoy3d
+```
+
+Open PowerShell or Command Prompt in the folder that contains `package.json`.
 
 ```powershell
 .\setup.cmd
@@ -74,7 +104,7 @@ Open **http://127.0.0.1:8000**. The scripts are CMD files, so no PowerShell exec
 ### Linux / macOS / manual setup
 
 ```bash
-npm install
+npm ci
 npm run setup
 npm start
 ```
@@ -90,7 +120,7 @@ npm run setup -- --strict
 To work on the tower scene without downloading HDR or JPEG assets:
 
 ```bash
-npm install
+npm ci
 npm run setup:3d
 npm start
 ```
@@ -174,6 +204,7 @@ hoy3d/
 ├── index.html
 ├── style.css
 ├── package.json
+├── package-lock.json         Locked dependency versions
 ├── setup.cmd / start.cmd
 ├── ASSETS.md                 Sources and media licensing
 ├── CONTRIBUTING.md           Contributor onboarding
@@ -185,7 +216,7 @@ hoy3d/
 └── LICENSE
 ```
 
-Generated `node_modules/`, `vendor/`, and downloaded media are ignored by Git. Do not commit downloaded assets as an independent stock media collection. Package dependencies are pinned in `package.json`; a lockfile should be generated and committed by the maintainer after the first successful dependency installation.
+Generated `node_modules/`, `vendor/`, and downloaded media are ignored by Git. Do not commit downloaded assets as an independent stock media collection. Package dependencies are pinned in `package.json` and the committed `package-lock.json`. Use `npm ci` for reproducible installation; regenerate and review the lockfile when intentionally updating dependencies.
 
 ## 🧱 Customize and import real architecture
 
@@ -202,47 +233,55 @@ Generated `node_modules/`, `vendor/`, and downloaded media are ignored by Git. D
 ## ✅ Testing
 
 ```bash
+npm ci
 npm test
 npm run check
 npm run setup -- --strict
 npm start
 ```
 
-The first two commands work without the renderer installed. The latter two require the dependency and, for strict setup, network access. CI runs the automated checks on Node 22 and 24, Windows and Ubuntu. Complete the browser acceptance matrix in [TESTING.md](TESTING.md) before tagging a stable release. Automated unit checks do not prove visual quality or WebGL compatibility.
+`npm test` and `npm run check` can run without the renderer installed. Setup requires the dependency and, for strict media setup, network access. [Source checks](https://github.com/Engdollar/hoy3d/actions/workflows/ci.yml) runs on Node 22 and 24, Windows and Ubuntu. The [Pages workflow](https://github.com/Engdollar/hoy3d/actions/workflows/pages.yml) also installs dependencies and validates media downloads. Complete the browser acceptance matrix in [TESTING.md](TESTING.md) before tagging a stable release. Automated checks do not prove visual quality or WebGL compatibility.
 
 ## 🚢 Publish on GitHub Pages
 
-### Create your repository
+### Deploy your own fork
 
-1. Sign into GitHub and create a **public** repository named `hoy3d`. Start with an empty repository (do not initialize it with a second README or license).
-2. Open the extracted project folder and run the following, replacing `YOUR_USERNAME` with your actual GitHub username. If you already have a local Git repository or remote, inspect it with `git status` and `git remote -v` instead of overwriting it.
+The official repository is [Engdollar/hoy3d](https://github.com/Engdollar/hoy3d) and its Pages deployment is [engdollar.github.io/hoy3d](https://engdollar.github.io/hoy3d/).
+
+To publish a customized version:
+
+1. [Fork Hoy3D](https://github.com/Engdollar/hoy3d/fork).
+2. Clone your own fork (replace `YOUR_USERNAME` with your GitHub username).
+3. Make changes on a branch, test them and merge into your fork's `main` branch.
 
 ```bash
-git init
-git add .
-git commit -m "Prepare Hoy3D 1.0 release candidate"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/hoy3d.git
-git push -u origin main
+git clone https://github.com/YOUR_USERNAME/hoy3d.git
+cd hoy3d
+git remote add upstream https://github.com/Engdollar/hoy3d.git
+npm ci
+npm run setup:3d
+npm start
 ```
 
-### Enable the live demo
+### Enable GitHub Pages
 
-- Repository **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-- In **Actions**, select **Publish GitHub Pages**, then **Run workflow** on `main`.
+- In your fork: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- In **Actions**, select **Publish GitHub Pages**, then **Run workflow** on `main`. Enable workflows in the fork if GitHub prompts you.
 - The workflow installs Three.js, runs tests, validates downloads and uploads only the public static site. Deployment fails intentionally if required media are unavailable. Review the deployment URL reported by GitHub.
-- Expected project URL for a standard Pages setup: `https://YOUR_USERNAME.github.io/hoy3d/` (not an existing live URL). Relative asset paths support project subdirectories. Review all photo rights before enabling a public site.
+- A standard fork Pages URL is `https://YOUR_USERNAME.github.io/hoy3d/`. Relative asset paths support project subdirectories. Review all photo rights before publishing.
+
+The official deployment currently uses a manual workflow trigger. Automatic deployment on pushes is a possible future improvement.
 
 ### Prepare the stable tag
 
-Run the acceptance checklist on real hardware, generate/commit the npm lockfile, fix any failures and update `TESTING.md`. Then set the package and documentation version to `1.0.0` and update the changelog. After those changes are committed and reviewed:
+Run the acceptance checklist on real hardware, verify `npm ci` against the committed lockfile, fix any failures and update `TESTING.md`. Then set the package and documentation version to `1.0.0` and update the changelog. After those changes are committed and reviewed:
 
 ```bash
 git tag -a v1.0.0 -m "Hoy3D 1.0.0 stable"
 git push origin v1.0.0
 ```
 
-In **Releases → Draft a new release**, select the tag, describe the changes and publish. Until verification is complete, use `v1.0.0-rc.1` and mark the release as a pre-release instead. No repository has been created or pushed by this package.
+In **Releases → Draft a new release**, select the tag, describe the changes and publish. The [first public release](https://github.com/Engdollar/hoy3d/releases/tag/v1.0.0-rc.1) is already marked as a pre-release. Keep it that way until the remaining acceptance checks pass.
 
 ### Recommended repository settings
 
@@ -250,7 +289,15 @@ Enable Issues and optionally Discussions. In Settings → Rules / Branch protect
 
 ## 🤝 Contributing
 
-All skill levels are welcome. You can contribute code, 3D models, licensed photography, UI improvements, accessibility, translation, testing and documentation.
+**Mahadsanid!** All skill levels are welcome. You can contribute code, 3D models, licensed photography, UI improvements, accessibility, translation, testing and documentation.
+
+| Start here | How to help |
+| --- | --- |
+| [Photorealistic tower models · #1](https://github.com/Engdollar/hoy3d/issues/1) | Architects and 3D artists: contribute licensed, optimized GLB models with named floors. |
+| [Browse open issues](https://github.com/Engdollar/hoy3d/issues) | Find a task, ask questions and coordinate before starting. |
+| [Propose a feature or report a bug](https://github.com/Engdollar/hoy3d/issues/new/choose) | Use the repository's issue forms. |
+| [Fork Hoy3D](https://github.com/Engdollar/hoy3d/fork) | Make a copy and submit your changes through a pull request. |
+| [Contribution guide](CONTRIBUTING.md) | Read setup, coding, testing and asset licensing requirements. |
 
 ```mermaid
 flowchart LR
@@ -269,7 +316,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the complete workflow, [CODE_OF_COND
 | --- | --- |
 | Implemented | Concept towers, selectable floors, real-photo mode, reference panoramas, demo bookings |
 | Implemented | Local GLB import, asset checks, release docs, contribution process |
-| Verify before stable | Real GPU/browser tests, media download and render checks, Pages staging |
+| Verified in CI | Dependency installation, strict media download checks, source checks and Pages deployment |
+| Verify before stable | Real GPU/browser tests, camera navigation, mobile interaction, panoramic rendering and GLB acceptance |
 | Planned | Property-specific licensed models and panoramas, exact camera paths, optimized geometry |
 | Planned | Backend inventory and booking, transactional availability, authentication and admin |
 | Planned | Somali interface translation, better keyboard/touch tours, optional WebXR |
@@ -295,7 +343,7 @@ Original source code and original brand graphics are under the [MIT License](LIC
 
 **Hoy3D · Hoygaaga, Dunida 3D**
 
-If this project helps you, consider starring your published repository, sharing feedback or contributing a pull request.
+If Hoy3D helps you, [star the project](https://github.com/Engdollar/hoy3d), [share feedback](https://github.com/Engdollar/hoy3d/issues) or [contribute a pull request](https://github.com/Engdollar/hoy3d/pulls).
 
 *Designed for an open community of developers, architects and creators.*
 
