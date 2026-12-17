@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+assets/photos/
+assets/panoramas/
+*.part
+*.glb
+.env
+.DS_Store
+dist/
+coverage/
+*.log

@@ -1,0 +1,21 @@
+{
+  "name": "hoy3d",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "setup:3d": "node scripts/setup.mjs --geometry-only"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "description": "Open-source immersive property explorer: 3D towers, photo tours and demo bookings.",
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateGlb} from '../src/glb.js';
+function make(obj){const raw=Buffer.from(JSON.stringify(obj));const n=Math.ceil(raw.length/4)*4;const b=Buffer.alloc(20+n,32);b.writeUInt32LE(0x46546c67,0);b.writeUInt32LE(2,4);b.writeUInt32LE(b.length,8);b.writeUInt32LE(n,12);b.writeUInt32LE(0x4e4f534a,16);raw.copy(b,20);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
+test('GLB header and embedded assets accepted',()=>assert.equal(validateGlb(make({asset:{version:'2.0'},images:[{bufferView:0}]})).asset.version,'2.0'));
+test('reject external GLB image and buffer URLs',()=>{for(const key of ['images','buffers'])assert.throws(()=>validateGlb(make({asset:{version:'2.0'},[key]:[{uri:'https://example.com/file'}]})),/embed/)});
+test('reject malformed and unsupported GLB',()=>{assert.throws(()=>validateGlb(new ArrayBuffer(8)),/header/);assert.throws(()=>validateGlb(make({asset:{version:'2.0'},extensionsRequired:['KHR_draco_mesh_compression']})),/decoders/)});

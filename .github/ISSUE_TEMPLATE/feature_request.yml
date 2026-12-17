@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an improvement to the property experience
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed feature and user benefit
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - 3D and camera
+        - Photography and models
+        - Property inventory and booking
+        - Interface and accessibility
+        - Documentation and translation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and alternatives
+  - type: textarea
+    id: rights
+    attributes:
+      label: Asset licensing (if relevant)
+      description: Provide source, author and redistribution rights for proposed assets.
